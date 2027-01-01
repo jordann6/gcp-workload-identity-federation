@@ -12,11 +12,13 @@ jobs:
   # Shared static gates: gitleaks, fmt, validate, lock file, tflint, Checkov,
   # Trivy config, and the OPA policy suite. Every one of them blocks on failure.
   static:
-    uses: jordann6/platform-guardrails/.github/workflows/tf-ci.yml@v1
+    uses: jordann6/platform-guardrails/.github/workflows/tf-ci.yml@9061506066bee3e831bd4204909171e2d78c6243 # v1.12.0
     with:
+      guardrails_ref: 9061506066bee3e831bd4204909171e2d78c6243
       terraform_dir: terraform
 
   bootstrap:
-    uses: jordann6/platform-guardrails/.github/workflows/tf-ci.yml@v1
+    uses: jordann6/platform-guardrails/.github/workflows/tf-ci.yml@9061506066bee3e831bd4204909171e2d78c6243 # v1.12.0
     with:
+      guardrails_ref: 9061506066bee3e831bd4204909171e2d78c6243
       terraform_dir: bootstrap
