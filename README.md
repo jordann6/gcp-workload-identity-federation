@@ -170,6 +170,8 @@ The IAM bindings would still limit what an intruder could do, so this is not ins
 
 CI runs the shared gates from [platform-guardrails](https://github.com/jordann6/platform-guardrails): gitleaks, `terraform fmt` and `validate`, a provider lock file assertion, tflint, Checkov, Trivy config, and an OPA policy suite. Every gate blocks on failure. None are report-only. Every scanner skip also needs an entry in `waivers.yaml` with an owner, a reason and an expiry date, and an expired entry fails pull requests.
 
+When a pull request has findings in `terraform/`, a comment explains them and suggests patches. Claude writes it through Amazon Bedrock, and the gates still decide what merges. The workflow signs in to AWS with OIDC and no stored key, the same idea as the rest of this repo. Its role is in `ai-explain-role/` and can only call one model.
+
 Current state: `terraform/` 25 passed, 0 failed, 3 documented waivers. `bootstrap/` 12 passed, 0 failed, 1 documented waiver.
 
 | Finding | Risk it represents | Resolution |
