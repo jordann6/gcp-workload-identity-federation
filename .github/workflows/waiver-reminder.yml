@@ -1,0 +1,20 @@
+name: Waiver reminder
+
+# Keeps one issue open that lists waivers expired or due within 14 days.
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  remind:
+    permissions:
+      contents: read
+      issues: write
+    uses: jordann6/platform-guardrails/.github/workflows/waiver-reminder.yml@e408c2d7c801264df413d710050b56faa3b52d59 # v1.15.0
+    with:
+      guardrails_ref: e408c2d7c801264df413d710050b56faa3b52d59
