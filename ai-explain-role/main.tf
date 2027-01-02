@@ -23,6 +23,16 @@ terraform {
 # The model profile is regional, and the workflow calls it in us-east-2.
 provider "aws" {
   region = "us-east-2"
+
+  default_tags {
+    tags = {
+      Project     = "platform-guardrails"
+      Environment = "shared"
+      Owner       = "jordan"
+      ManagedBy   = "terraform"
+      CostCenter  = "cc-0001"
+    }
+  }
 }
 
 module "ai_explain" {
