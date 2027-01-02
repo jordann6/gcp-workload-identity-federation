@@ -43,9 +43,9 @@ jobs:
       contents: read
       id-token: write
       pull-requests: write
-    uses: jordann6/platform-guardrails/.github/workflows/ai-explain.yml@e408c2d7c801264df413d710050b56faa3b52d59 # v1.15.0
+    uses: jordann6/platform-guardrails/.github/workflows/ai-explain.yml@2cf652dd5169e4bdc71b9b30717c202946703403 # v1.15.1
     with:
-      guardrails_ref: e408c2d7c801264df413d710050b56faa3b52d59
+      guardrails_ref: 2cf652dd5169e4bdc71b9b30717c202946703403
       aws_role_arn: ${{ vars.AI_EXPLAIN_ROLE_ARN }}
       terraform_dir: terraform
 
