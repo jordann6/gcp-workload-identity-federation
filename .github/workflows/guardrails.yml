@@ -23,17 +23,37 @@ jobs:
       guardrails_ref: 9061506066bee3e831bd4204909171e2d78c6243
       terraform_dir: bootstrap
 
+  ai_explain_role:
+    uses: jordann6/platform-guardrails/.github/workflows/tf-ci.yml@9061506066bee3e831bd4204909171e2d78c6243 # v1.12.0
+    with:
+      guardrails_ref: 9061506066bee3e831bd4204909171e2d78c6243
+      terraform_dir: ai-explain-role
+
   # Every scanner skip needs an entry in waivers.yaml with an owner and an expiry date.
   waivers:
     uses: jordann6/platform-guardrails/.github/workflows/waivers.yml@e408c2d7c801264df413d710050b56faa3b52d59 # v1.15.0
     with:
       guardrails_ref: e408c2d7c801264df413d710050b56faa3b52d59
 
-  # One check for a ruleset to require. It fails unless every job above succeeded.
+  # One pull request comment that explains the findings in terraform/. Advice only, so it is
+  # not in the gate. The role it assumes is in ai-explain-role/.
+  explain:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    uses: jordann6/platform-guardrails/.github/workflows/ai-explain.yml@e408c2d7c801264df413d710050b56faa3b52d59 # v1.15.0
+    with:
+      guardrails_ref: e408c2d7c801264df413d710050b56faa3b52d59
+      aws_role_arn: ${{ vars.AI_EXPLAIN_ROLE_ARN }}
+      terraform_dir: terraform
+
+  # One check for a ruleset to require. It fails unless every job it needs succeeded.
   gate:
     name: gate
     if: always()
-    needs: [static, bootstrap, waivers]
+    needs: [static, bootstrap, ai_explain_role, waivers]
     runs-on: ubuntu-latest
     steps:
       - uses: jordann6/platform-guardrails/.github/actions/gate@e408c2d7c801264df413d710050b56faa3b52d59 # v1.15.0
