@@ -10,7 +10,7 @@ resource "google_compute_firewall" "demo_ssh" {
   name          = "demo-ssh"
   project       = var.project_id
   network       = google_compute_network.demo.id
-  source_ranges = ["0.0.0.0/0"]
+  source_ranges = ["35.235.240.0/20"] # Google IAP TCP forwarding
 
   allow {
     protocol = "tcp"
@@ -23,7 +23,7 @@ resource "google_storage_bucket" "demo" {
   project                     = var.project_id
   location                    = var.region
   labels                      = var.labels
-  uniform_bucket_level_access = false
+  uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
 
   versioning {
