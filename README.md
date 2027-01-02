@@ -168,7 +168,7 @@ The IAM bindings would still limit what an intruder could do, so this is not ins
 
 ## Security scan results
 
-CI runs the shared gates from [platform-guardrails](https://github.com/jordann6/platform-guardrails): gitleaks, `terraform fmt` and `validate`, a provider lock file assertion, tflint, Checkov, Trivy config, and an OPA policy suite. Every gate blocks on failure. None are report-only.
+CI runs the shared gates from [platform-guardrails](https://github.com/jordann6/platform-guardrails): gitleaks, `terraform fmt` and `validate`, a provider lock file assertion, tflint, Checkov, Trivy config, and an OPA policy suite. Every gate blocks on failure. None are report-only. Every scanner skip also needs an entry in `waivers.yaml` with an owner, a reason and an expiry date, and an expired entry fails pull requests.
 
 Current state: `terraform/` 25 passed, 0 failed, 3 documented waivers. `bootstrap/` 12 passed, 0 failed, 1 documented waiver.
 

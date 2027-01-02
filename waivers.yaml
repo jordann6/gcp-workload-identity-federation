@@ -1,0 +1,32 @@
+# Every scanner skip in this repo needs an entry here, with an owner, a reason and an
+# expiry date. An accepted entry is a design decision, and its date is the next review.
+waivers:
+  - rule: CKV_GCP_62
+    path: bootstrap/main.tf
+    resource: google_storage_bucket.state_logs
+    type: accepted
+    owner: jordan
+    reason: This is the log bucket for the state bucket, so access logging ends here.
+    expires: 2027-12-31
+  - rule: CKV_GCP_62
+    path: terraform/wif_github.tf
+    resource: google_storage_bucket.logs
+    type: accepted
+    owner: jordan
+    reason: This is the log bucket for the artifacts bucket, so access logging ends here.
+    expires: 2027-12-31
+  - rule: CKV_GCP_82
+    path: terraform/secrets.tf
+    resource: google_kms_crypto_key.secrets
+    type: accepted
+    owner: jordan
+    reason: prevent_destroy is off because this is a demo that is destroyed after use. Production keeps it on.
+    expires: 2027-12-31
+  - rule: CKV_GCP_125
+    path: terraform/wif_github.tf
+    resource: google_iam_workload_identity_pool_provider.github
+    type: accepted
+    owner: jordan
+    reason: The provider pins the repository and its owner instead of one subject, so access can be split by ref in the IAM bindings.
+    expires: 2027-12-31
+grandfathered: []
